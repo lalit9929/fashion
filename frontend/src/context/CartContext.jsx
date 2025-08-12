@@ -18,35 +18,35 @@ function writeLocal(state) {
 }
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(() =&gt; readLocal().items);
+  const [items, setItems] = useState(() => readLocal().items);
 
-  useEffect(() =&gt; {
+  useEffect(() => {
     writeLocal({ items });
   }, [items]);
 
-  const add = (product, qty = 1) =&gt; {
-    setItems((prev) =&gt; {
-      const existing = prev.find((i) =&gt; i.id === product.id);
+  const add = (product, qty = 1) => {
+    setItems((prev) => {
+      const existing = prev.find((i) => i.id === product.id);
       if (existing) {
-        return prev.map((i) =&gt; (i.id === product.id ? { ...i, qty: Math.min(i.qty + qty, 99) } : i));
+        return prev.map((i) => (i.id === product.id ? { ...i, qty: Math.min(i.qty + qty, 99) } : i));
       }
       return [...prev, { id: product.id, name: product.name, price: product.price, image: product.images?.[0], qty }];
     });
   };
 
-  const remove = (id) =&gt; setItems((prev) =&gt; prev.filter((i) =&gt; i.id !== id));
-  const clear = () =&gt; setItems([]);
-  const updateQty = (id, qty) =&gt; setItems((prev) =&gt; prev.map((i) =&gt; (i.id === id ? { ...i, qty: Math.max(1, Math.min(qty, 99)) } : i)));
+  const remove = (id) => setItems((prev) => prev.filter((i) => i.id !== id));
+  const clear = () => setItems([]);
+  const updateQty = (id, qty) => setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty: Math.max(1, Math.min(qty, 99)) } : i)));
 
-  const totals = useMemo(() =&gt; {
-    const count = items.reduce((a, b) =&gt; a + b.qty, 0);
-    const subtotal = items.reduce((a, b) =&gt; a + b.price * b.qty, 0);
+  const totals = useMemo(() => {
+    const count = items.reduce((a, b) => a + b.qty, 0);
+    const subtotal = items.reduce((a, b) => a + b.price * b.qty, 0);
     return { count, subtotal };
   }, [items]);
 
-  const value = useMemo(() =&gt; ({ items, add, remove, clear, updateQty, totals }), [items, totals]);
+  const value = useMemo(() => ({ items, add, remove, clear, updateQty, totals }), [items, totals]);
 
-  return &lt;CartContext.Provider value={value}&gt;{children}&lt;/CartContext.Provider&gt;;
+  return &lt;CartContext.Provider value={value}>{children}&lt;/CartContext.Provider>;
 }
 
 export function useCart() {

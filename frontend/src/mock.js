@@ -78,7 +78,7 @@ function generateProducts() {
       const price = Number((Math.random() * (cat === "Electronics" ? 399 : 129) + (cat === "Electronics" ? 49 : 12)).toFixed(2));
       const rating = Math.round(Math.random() * 20) / 4 + 3; // 3 - 8
       const imgs = imgByCategory(cat);
-      const images = [imgs[0], imgs[1], imgs[2]].map((src, idx) =&gt; `${src}&amp;ixid=${id}${idx}`);
+      const images = [imgs[0], imgs[1], imgs[2]].map((src, idx) => `${src}&amp;ixid=${id}${idx}`);
       products.push({
         id,
         name: names[i % names.length],
@@ -99,16 +99,16 @@ function generateProducts() {
 const PRODUCT_DB = generateProducts();
 
 // Simulated network latency
-const delay = (ms = 400) =&gt; new Promise((res) =&gt; setTimeout(res, ms));
+const delay = (ms = 400) => new Promise((res) => setTimeout(res, ms));
 
 export async function getProducts({ q = "", category = "All", price = [0, 1000] } = {}) {
   await delay();
   const [min, max] = price;
   const text = q.trim().toLowerCase();
-  return PRODUCT_DB.filter((p) =&gt; {
+  return PRODUCT_DB.filter((p) => {
     const matchText = !text || p.name.toLowerCase().includes(text) || p.description.toLowerCase().includes(text);
     const matchCat = category === "All" || p.category === category;
-    const matchPrice = p.price &gt;= min &amp;&amp; p.price &lt;= max;
+    const matchPrice = p.price >= min &amp;&amp; p.price &lt;= max;
     return matchText &amp;&amp; matchCat &amp;&amp; matchPrice;
   });
 }
@@ -120,7 +120,7 @@ export async function getFeaturedProducts() {
 
 export async function getProductById(id) {
   await delay();
-  return PRODUCT_DB.find((p) =&gt; p.id === id) || null;
+  return PRODUCT_DB.find((p) => p.id === id) || null;
 }
 
 export async function getCategories() {
