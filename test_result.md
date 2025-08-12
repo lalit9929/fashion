@@ -157,6 +157,17 @@
       - working: true
         agent: "main"
         comment: "Built mock-based UI using shadcn components. Verified with screenshots; flows are functional."
+  - task: "Frontend ↔ Backend integration (replace mock.js with real API)"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/App.js, /app/frontend/src/api.js, /app/frontend/src/utils/format.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: false
+        agent: "main"
+        comment: "Replaced mock data calls with /api endpoints. Needs automated UI verification for lists, details, cart, and contact form."
 
 ## metadata:
   created_by: "main_agent"
