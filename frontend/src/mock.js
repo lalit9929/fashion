@@ -6,7 +6,7 @@
 export const CATEGORIES = ["Electronics", "Apparel", "Home & Decor"];
 
 const heroImages = {
-  tech: "https://images.unsplash.com/photo-1586898633445-fc34716255b2?q=85&amp;auto=format&amp;fit=crop&amp;w=1400",
+  tech: "https://images.unsplash.com/photo-1586898633445-fc34716255b2?q=85&auto=format&fit=crop&w=1400",
 };
 
 export const HERO_IMAGE = heroImages.tech;
@@ -18,19 +18,19 @@ function uid(prefix = "p") {
 const imgByCategory = (category) => {
   const base = {
     Electronics: [
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&auto=format&fit=crop&w=1000",
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&auto=format&fit=crop&w=1000",
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&auto=format&fit=crop&w=1000",
     ],
     Apparel: [
-      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
-      "https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
-      "https://images.unsplash.com/photo-1503342217505-b0a15cf70489?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
+      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&auto=format&fit=crop&w=1000",
+      "https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&auto=format&fit=crop&w=1000",
+      "https://images.unsplash.com/photo-1503342217505-b0a15cf70489?q=80&auto=format&fit=crop&w=1000",
     ],
     "Home & Decor": [
-      "https://images.unsplash.com/photo-1493666438817-866a91353ca9?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
-      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
-      "https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?q=80&amp;auto=format&amp;fit=crop&amp;w=1000",
+      "https://images.unsplash.com/photo-1493666438817-866a91353ca9?q=80&auto=format&fit=crop&w=1000",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&auto=format&fit=crop&w=1000",
+      "https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?q=80&auto=format&fit=crop&w=1000",
     ],
   };
   return base[category] || base.Electronics;
@@ -78,7 +78,7 @@ function generateProducts() {
       const price = Number((Math.random() * (cat === "Electronics" ? 399 : 129) + (cat === "Electronics" ? 49 : 12)).toFixed(2));
       const rating = Math.round(Math.random() * 20) / 4 + 3; // 3 - 8
       const imgs = imgByCategory(cat);
-      const images = [imgs[0], imgs[1], imgs[2]].map((src, idx) => `${src}&amp;ixid=${id}${idx}`);
+      const images = [imgs[0], imgs[1], imgs[2]].map((src, idx) => `${src}&ixid=${id}${idx}`);
       products.push({
         id,
         name: names[i % names.length],
@@ -108,8 +108,8 @@ export async function getProducts({ q = "", category = "All", price = [0, 1000] 
   return PRODUCT_DB.filter((p) => {
     const matchText = !text || p.name.toLowerCase().includes(text) || p.description.toLowerCase().includes(text);
     const matchCat = category === "All" || p.category === category;
-    const matchPrice = p.price >= min &amp;&amp; p.price <= max;
-    return matchText &amp;&amp; matchCat &amp;&amp; matchPrice;
+    const matchPrice = p.price >= min && p.price <= max;
+    return matchText && matchCat && matchPrice;
   });
 }
 

@@ -65,7 +65,7 @@ export default function Header() {
             <Button variant="ghost" asChild className="relative" aria-label="Open cart">
               <Link to="/cart">
                 <ShoppingCart />
-                {totals.count > 0 &amp;&amp; (
+                {totals.count > 0 && (
                   <span className="absolute -right-1 -top-1 rounded-full bg-teal-600 text-white text-xs px-1.5">
                     {totals.count}
                   </span>
@@ -78,7 +78,7 @@ export default function Header() {
           </div>
         </div>
 
-        {open &amp;&amp; (
+        {open && (
           <div className="md:hidden pb-4">
             <form onSubmit={goSearch} className="flex items-center gap-2">
               <div className="relative flex-1">
