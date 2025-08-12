@@ -165,7 +165,7 @@ function ShopFilters({ category, setCategory, price, setPrice, q, setQ, categori
               {categories.map((c) => (
                 <SelectItem key={c} value={c}>{c}</SelectItem>
               ))}
-            <SelectContent/>
+            </SelectContent>
           </Select>
         </div>
         <div className="space-y-2">
