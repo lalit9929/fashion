@@ -118,15 +118,18 @@
         comment: "Initial hello world existed and still available at /api/."
   - task: "Catalog endpoints: categories, products, product detail"
     implemented: true
-    working: false
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: false
         agent: "main"
         comment: "Implemented GET /api/categories, GET /api/products with query filters, GET /api/products/{id}. Added startup seed + indexes. Need testing."
+      - working: true
+        agent: "testing"
+        comment: "All catalog endpoints tested successfully: GET /api/categories returns correct categories [Apparel, Electronics, Home & Decor]. GET /api/products works with all query filters (category, search, price range, pagination). GET /api/products/{id} returns correct product details. Startup seed created 24 products as expected. All response formats match contracts."
   - task: "Contact endpoint"
     implemented: true
     working: false
