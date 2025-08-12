@@ -6,10 +6,10 @@ import { Input } from "../components/ui/input";
 import { useCart } from "../context/CartContext";
 
 const Brand = () => (
-  &lt;Link to="/" className="flex items-center gap-2 font-semibold text-slate-900" aria-label="Tech Sleek Home">
-    &lt;div className="h-8 w-8 rounded-lg bg-teal-600 text-white grid place-items-center font-bold">TS&lt;/div>
-    &lt;span className="tracking-tight text-lg">Tech Sleek&lt;/span>
-  &lt;/Link>
+  <Link to="/" className="flex items-center gap-2 font-semibold text-slate-900" aria-label="Tech Sleek Home">
+    <div className="h-8 w-8 rounded-lg bg-teal-600 text-white grid place-items-center font-bold">TS</div>
+    <span className="tracking-tight text-lg">Tech Sleek</span>
+  </Link>
 );
 
 export default function Header() {
@@ -34,68 +34,68 @@ export default function Header() {
   }`;
 
   return (
-    &lt;header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur">
-      &lt;div className="mx-auto max-w-6xl px-4">
-        &lt;div className="flex h-16 items-center justify-between">
-          &lt;div className="flex items-center gap-6">
-            &lt;Brand />
-            &lt;nav className="hidden md:flex">
-              &lt;NavLink to="/" className={linkCls}>Home&lt;/NavLink>
-              &lt;NavLink to="/shop" className={linkCls}>Shop&lt;/NavLink>
-              &lt;NavLink to="/about" className={linkCls}>About&lt;/NavLink>
-              &lt;NavLink to="/contact" className={linkCls}>Contact&lt;/NavLink>
-            &lt;/nav>
-          &lt;/div>
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="flex h-16 items-center justify-between">
+          <div className="flex items-center gap-6">
+            <Brand />
+            <nav className="hidden md:flex">
+              <NavLink to="/" className={linkCls}>Home</NavLink>
+              <NavLink to="/shop" className={linkCls}>Shop</NavLink>
+              <NavLink to="/about" className={linkCls}>About</NavLink>
+              <NavLink to="/contact" className={linkCls}>Contact</NavLink>
+            </nav>
+          </div>
 
-          &lt;form onSubmit={goSearch} className="hidden md:flex items-center gap-2 w-[420px]" role="search">
-            &lt;div className="relative flex-1">
-              &lt;Input
+          <form onSubmit={goSearch} className="hidden md:flex items-center gap-2 w-[420px]" role="search">
+            <div className="relative flex-1">
+              <Input
                 value={term}
                 onChange={(e) => setTerm(e.target.value)}
                 placeholder="Search products"
                 className="pl-9"
                 aria-label="Search products"
               />
-              &lt;Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-            &lt;/div>
-            &lt;Button type="submit" className="bg-teal-600 hover:bg-teal-700">Search&lt;/Button>
-          &lt;/form>
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            </div>
+            <Button type="submit" className="bg-teal-600 hover:bg-teal-700">Search</Button>
+          </form>
 
-          &lt;div className="flex items-center gap-2">
-            &lt;Button variant="ghost" asChild className="relative" aria-label="Open cart">
-              &lt;Link to="/cart">
-                &lt;ShoppingCart />
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" asChild className="relative" aria-label="Open cart">
+              <Link to="/cart">
+                <ShoppingCart />
                 {totals.count > 0 &amp;&amp; (
-                  &lt;span className="absolute -right-1 -top-1 rounded-full bg-teal-600 text-white text-xs px-1.5">
+                  <span className="absolute -right-1 -top-1 rounded-full bg-teal-600 text-white text-xs px-1.5">
                     {totals.count}
-                  &lt;/span>
+                  </span>
                 )}
-              &lt;/Link>
-            &lt;/Button>
-            &lt;Button variant="ghost" className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu">
-              {open ? &lt;X /> : &lt;Menu />}
-            &lt;/Button>
-          &lt;/div>
-        &lt;/div>
+              </Link>
+            </Button>
+            <Button variant="ghost" className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu">
+              {open ? <X /> : <Menu />}
+            </Button>
+          </div>
+        </div>
 
         {open &amp;&amp; (
-          &lt;div className="md:hidden pb-4">
-            &lt;form onSubmit={goSearch} className="flex items-center gap-2">
-              &lt;div className="relative flex-1">
-                &lt;Input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search products" className="pl-9" />
-                &lt;Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-              &lt;/div>
-              &lt;Button type="submit" className="bg-teal-600 hover:bg-teal-700">Search&lt;/Button>
-            &lt;/form>
-            &lt;nav className="mt-3 grid gap-2">
-              &lt;NavLink to="/" className={linkCls}>Home&lt;/NavLink>
-              &lt;NavLink to="/shop" className={linkCls}>Shop&lt;/NavLink>
-              &lt;NavLink to="/about" className={linkCls}>About&lt;/NavLink>
-              &lt;NavLink to="/contact" className={linkCls}>Contact&lt;/NavLink>
-            &lt;/nav>
-          &lt;/div>
+          <div className="md:hidden pb-4">
+            <form onSubmit={goSearch} className="flex items-center gap-2">
+              <div className="relative flex-1">
+                <Input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search products" className="pl-9" />
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+              </div>
+              <Button type="submit" className="bg-teal-600 hover:bg-teal-700">Search</Button>
+            </form>
+            <nav className="mt-3 grid gap-2">
+              <NavLink to="/" className={linkCls}>Home</NavLink>
+              <NavLink to="/shop" className={linkCls}>Shop</NavLink>
+              <NavLink to="/about" className={linkCls}>About</NavLink>
+              <NavLink to="/contact" className={linkCls}>Contact</NavLink>
+            </nav>
+          </div>
         )}
-      &lt;/div>
-    &lt;/header>
+      </div>
+    </header>
   );
 }

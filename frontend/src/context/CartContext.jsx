@@ -46,7 +46,7 @@ export function CartProvider({ children }) {
 
   const value = useMemo(() => ({ items, add, remove, clear, updateQty, totals }), [items, totals]);
 
-  return &lt;CartContext.Provider value={value}>{children}&lt;/CartContext.Provider>;
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
 export function useCart() {

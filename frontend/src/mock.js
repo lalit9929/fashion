@@ -73,7 +73,7 @@ function generateProducts() {
   const products = [];
   for (const cat of CATEGORIES) {
     const names = namesByCategory[cat];
-    for (let i = 0; i &lt; 8; i++) {
+    for (let i = 0; i < 8; i++) {
       const id = uid();
       const price = Number((Math.random() * (cat === "Electronics" ? 399 : 129) + (cat === "Electronics" ? 49 : 12)).toFixed(2));
       const rating = Math.round(Math.random() * 20) / 4 + 3; // 3 - 8
@@ -108,7 +108,7 @@ export async function getProducts({ q = "", category = "All", price = [0, 1000] 
   return PRODUCT_DB.filter((p) => {
     const matchText = !text || p.name.toLowerCase().includes(text) || p.description.toLowerCase().includes(text);
     const matchCat = category === "All" || p.category === category;
-    const matchPrice = p.price >= min &amp;&amp; p.price &lt;= max;
+    const matchPrice = p.price >= min &amp;&amp; p.price <= max;
     return matchText &amp;&amp; matchCat &amp;&amp; matchPrice;
   });
 }
