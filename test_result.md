@@ -132,15 +132,18 @@
         comment: "All catalog endpoints tested successfully: GET /api/categories returns correct categories [Apparel, Electronics, Home & Decor]. GET /api/products works with all query filters (category, search, price range, pagination). GET /api/products/{id} returns correct product details. Startup seed created 24 products as expected. All response formats match contracts."
   - task: "Contact endpoint"
     implemented: true
-    working: false
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: false
         agent: "main"
         comment: "Implemented POST /api/contact with validation and persistence."
+      - working: true
+        agent: "testing"
+        comment: "Contact endpoint tested successfully: POST /api/contact accepts valid payloads and returns 201 with persisted data including id, name, email, message, and timestamp. Email validation working correctly - invalid emails return 422 status. All data properly stored in database."
 
 ## frontend:
   - task: "Frontend mock UI (Home, Shop, Product, Cart, About, Contact)"
