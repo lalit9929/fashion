@@ -21,13 +21,13 @@ const API = `${BACKEND_URL}/api`;
 
 function usePageTitle(title) {
   const location = useLocation();
-  useEffect(() =&gt; {
+  useEffect(() => {
     document.title = title ? `${title} • Tech Sleek` : "Tech Sleek";
   }, [location.pathname, title]);
 }
 
 function useFonts() {
-  useEffect(() =&gt; {
+  useEffect(() => {
     const l1 = document.createElement("link");
     l1.rel = "preconnect"; l1.href = "https://fonts.googleapis.com";
     const l2 = document.createElement("link");
@@ -41,41 +41,41 @@ function useFonts() {
 
 function Stars({ value }) {
   const full = Math.floor(value);
-  const half = value - full &gt;= 0.5;
+  const half = value - full >= 0.5;
   return (
-    &lt;div className="flex items-center gap-1" aria-label={`Rating ${value} out of 5`}&gt;
-      {Array.from({ length: 5 }).map((_, i) =&gt; (
-        &lt;Star key={i} size={16} className={`${i &lt; full ? "fill-amber-400 text-amber-400" : half &amp;&amp; i === full ? "fill-amber-300 text-amber-300" : "text-slate-300"}`} /&gt;
+    &lt;div className="flex items-center gap-1" aria-label={`Rating ${value} out of 5`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        &lt;Star key={i} size={16} className={`${i &lt; full ? "fill-amber-400 text-amber-400" : half &amp;&amp; i === full ? "fill-amber-300 text-amber-300" : "text-slate-300"}`} />
       ))}
-      &lt;span className="ml-1 text-xs text-slate-500"&gt;{value.toFixed(1)}&lt;/span&gt;
-    &lt;/div&gt;
+      &lt;span className="ml-1 text-xs text-slate-500">{value.toFixed(1)}&lt;/span>
+    &lt;/div>
   );
 }
 
 function ProductCard({ p, onAdd }) {
   return (
-    &lt;Card className="group overflow-hidden hover:shadow-md transition-shadow"&gt;
-      &lt;CardHeader className="p-0"&gt;
-        &lt;Link to={`/product/${p.id}`} className="block aspect-square overflow-hidden bg-slate-50"&gt;
-          &lt;img src={p.images?.[0]} alt={p.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" /&gt;
-        &lt;/Link&gt;
-      &lt;/CardHeader&gt;
-      &lt;CardContent className="p-4"&gt;
-        &lt;div className="flex items-start justify-between gap-3"&gt;
-          &lt;div&gt;
-            &lt;Link to={`/product/${p.id}`} className="font-medium text-slate-900 hover:text-teal-700"&gt;{p.name}&lt;/Link&gt;
-            &lt;div className="mt-1 text-sm text-slate-500"&gt;{p.category}&lt;/div&gt;
-          &lt;/div&gt;
-          &lt;div className="text-teal-700 font-semibold"&gt;{money(p.price)}&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div className="mt-2"&gt;&lt;Stars value={p.rating} /&gt;&lt;/div&gt;
-      &lt;/CardContent&gt;
-      &lt;CardFooter className="p-4 pt-0"&gt;
-        &lt;Button onClick={() =&gt; onAdd(p)} className="w-full bg-teal-600 hover:bg-teal-700"&gt;
-          &lt;ShoppingBag className="mr-2" size={18} /&gt; Add to cart
-        &lt;/Button&gt;
-      &lt;/CardFooter&gt;
-    &lt;/Card&gt;
+    &lt;Card className="group overflow-hidden hover:shadow-md transition-shadow">
+      &lt;CardHeader className="p-0">
+        &lt;Link to={`/product/${p.id}`} className="block aspect-square overflow-hidden bg-slate-50">
+          &lt;img src={p.images?.[0]} alt={p.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+        &lt;/Link>
+      &lt;/CardHeader>
+      &lt;CardContent className="p-4">
+        &lt;div className="flex items-start justify-between gap-3">
+          &lt;div>
+            &lt;Link to={`/product/${p.id}`} className="font-medium text-slate-900 hover:text-teal-700">{p.name}&lt;/Link>
+            &lt;div className="mt-1 text-sm text-slate-500">{p.category}&lt;/div>
+          &lt;/div>
+          &lt;div className="text-teal-700 font-semibold">{money(p.price)}&lt;/div>
+        &lt;/div>
+        &lt;div className="mt-2">&lt;Stars value={p.rating} />&lt;/div>
+      &lt;/CardContent>
+      &lt;CardFooter className="p-4 pt-0">
+        &lt;Button onClick={() => onAdd(p)} className="w-full bg-teal-600 hover:bg-teal-700">
+          &lt;ShoppingBag className="mr-2" size={18} /> Add to cart
+        &lt;/Button>
+      &lt;/CardFooter>
+    &lt;/Card>
   );
 }
 
@@ -86,97 +86,97 @@ function HomePage() {
   const { add } = useCart();
   const { toast } = useToast();
 
-  useEffect(() =&gt; {
+  useEffect(() => {
     getFeaturedProducts().then(setFeatured);
   }, []);
 
-  useEffect(() =&gt; {
+  useEffect(() => {
     // Non-blocking hello world check for backend reachability
-    const helloWorldApi = async () =&gt; {
+    const helloWorldApi = async () => {
       try { const response = await axios.get(`${API}/`); console.log(response.data.message); } catch (e) { console.log("Backend not connected yet - mock mode"); }
     };
     helloWorldApi();
   }, []);
 
-  const onAdd = (p) =&gt; {
+  const onAdd = (p) => {
     add(p, 1);
     toast({ title: "Added to cart", description: `${p.name} added.` });
   };
 
   return (
-    &lt;main&gt;
-      &lt;section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200"&gt;
-        &lt;div className="mx-auto max-w-6xl px-4 py-16 grid md:grid-cols-2 gap-10 items-center"&gt;
-          &lt;div&gt;
-            &lt;h1 className="text-4xl/tight md:text-5xl/tight font-bold text-slate-900"&gt;
+    &lt;main>
+      &lt;section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200">
+        &lt;div className="mx-auto max-w-6xl px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+          &lt;div>
+            &lt;h1 className="text-4xl/tight md:text-5xl/tight font-bold text-slate-900">
               Elevate everyday essentials with a tech-sleek touch
-            &lt;/h1&gt;
-            &lt;p className="mt-4 text-slate-600 max-w-prose"&gt;
+            &lt;/h1>
+            &lt;p className="mt-4 text-slate-600 max-w-prose">
               A premium demo storefront built for speed, scalability, and style. Explore a curated selection across
               Electronics, Apparel, and Home &amp; Decor.
-            &lt;/p&gt;
-            &lt;div className="mt-6 flex gap-3"&gt;
-              &lt;Button asChild className="bg-teal-600 hover:bg-teal-700"&gt;
-                &lt;Link to="/shop"&gt;Shop now&lt;/Link&gt;
-              &lt;/Button&gt;
-              &lt;Button asChild variant="outline" className="border-slate-300"&gt;
-                &lt;Link to="/about"&gt;About us&lt;/Link&gt;
-              &lt;/Button&gt;
-            &lt;/div&gt;
-            &lt;div className="mt-8 flex gap-2"&gt;
-              { ["Free returns", "Fast shipping", "Secure checkout"].map((t) =&gt; (
-                &lt;Badge key={t} variant="secondary" className="bg-slate-100"&gt;{t}&lt;/Badge&gt;
+            &lt;/p>
+            &lt;div className="mt-6 flex gap-3">
+              &lt;Button asChild className="bg-teal-600 hover:bg-teal-700">
+                &lt;Link to="/shop">Shop now&lt;/Link>
+              &lt;/Button>
+              &lt;Button asChild variant="outline" className="border-slate-300">
+                &lt;Link to="/about">About us&lt;/Link>
+              &lt;/Button>
+            &lt;/div>
+            &lt;div className="mt-8 flex gap-2">
+              { ["Free returns", "Fast shipping", "Secure checkout"].map((t) => (
+                &lt;Badge key={t} variant="secondary" className="bg-slate-100">{t}&lt;/Badge>
               ))}
-            &lt;/div&gt;
-          &lt;/div&gt;
-          &lt;div className="relative"&gt;
-            &lt;div className="aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200"&gt;
-              &lt;img src={HERO_IMAGE} alt="Minimal tech arrangement" className="h-full w-full object-cover" /&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-      &lt;/section&gt;
+            &lt;/div>
+          &lt;/div>
+          &lt;div className="relative">
+            &lt;div className="aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200">
+              &lt;img src={HERO_IMAGE} alt="Minimal tech arrangement" className="h-full w-full object-cover" />
+            &lt;/div>
+          &lt;/div>
+        &lt;/div>
+      &lt;/section>
 
-      &lt;section className="mx-auto max-w-6xl px-4 py-12"&gt;
-        &lt;h2 className="text-2xl font-semibold"&gt;Featured products&lt;/h2&gt;
-        &lt;div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"&gt;
-          {featured.map((p) =&gt; (&lt;ProductCard key={p.id} p={p} onAdd={onAdd} /&gt;))}
-        &lt;/div&gt;
-      &lt;/section&gt;
-    &lt;/main&gt;
+      &lt;section className="mx-auto max-w-6xl px-4 py-12">
+        &lt;h2 className="text-2xl font-semibold">Featured products&lt;/h2>
+        &lt;div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((p) => (&lt;ProductCard key={p.id} p={p} onAdd={onAdd} />))}
+        &lt;/div>
+      &lt;/section>
+    &lt;/main>
   );
 }
 
 function ShopFilters({ category, setCategory, price, setPrice, q, setQ, categories }) {
   return (
-    &lt;div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"&gt;
-      &lt;div className="flex-1 grid sm:grid-cols-2 md:grid-cols-3 gap-3"&gt;
-        &lt;div className="space-y-2"&gt;
-          &lt;label className="text-sm text-slate-600"&gt;Search&lt;/label&gt;
-          &lt;Input value={q} onChange={(e) =&gt; setQ(e.target.value)} placeholder="Search products" /&gt;
-        &lt;/div&gt;
-        &lt;div className="space-y-2"&gt;
-          &lt;label className="text-sm text-slate-600"&gt;Category&lt;/label&gt;
-          &lt;Select value={category} onValueChange={setCategory}&gt;
-            &lt;SelectTrigger&gt;
-              &lt;SelectValue placeholder="Select category" /&gt;
-            &lt;/SelectTrigger&gt;
-            &lt;SelectContent&gt;
-              {categories.map((c) =&gt; (
-                &lt;SelectItem key={c} value={c}&gt;{c}&lt;/SelectItem&gt;
+    &lt;div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      &lt;div className="flex-1 grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+        &lt;div className="space-y-2">
+          &lt;label className="text-sm text-slate-600">Search&lt;/label>
+          &lt;Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" />
+        &lt;/div>
+        &lt;div className="space-y-2">
+          &lt;label className="text-sm text-slate-600">Category&lt;/label>
+          &lt;Select value={category} onValueChange={setCategory}>
+            &lt;SelectTrigger>
+              &lt;SelectValue placeholder="Select category" />
+            &lt;/SelectTrigger>
+            &lt;SelectContent>
+              {categories.map((c) => (
+                &lt;SelectItem key={c} value={c}>{c}&lt;/SelectItem>
               ))}
-            &lt;SelectContent/&gt;
-          &lt;/Select&gt;
-        &lt;/div&gt;
-        &lt;div className="space-y-2"&gt;
-          &lt;label className="text-sm text-slate-600"&gt;Price range&lt;/label&gt;
-          &lt;div className="px-2"&gt;
-            &lt;Slider value={price} onValueChange={setPrice} min={0} max={500} step={5} /&gt;
-            &lt;div className="mt-1 text-xs text-slate-500"&gt;${price[0]} - ${price[1]}&lt;/div&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
+            &lt;SelectContent/>
+          &lt;/Select>
+        &lt;/div>
+        &lt;div className="space-y-2">
+          &lt;label className="text-sm text-slate-600">Price range&lt;/label>
+          &lt;div className="px-2">
+            &lt;Slider value={price} onValueChange={setPrice} min={0} max={500} step={5} />
+            &lt;div className="mt-1 text-xs text-slate-500">${price[0]} - ${price[1]}&lt;/div>
+          &lt;/div>
+        &lt;/div>
+      &lt;/div>
+    &lt;/div>
   );
 }
 
@@ -197,36 +197,36 @@ function ShopPage() {
   const [loading, setLoading] = useState(false);
   const [list, setList] = useState([]);
 
-  useEffect(() =&gt; { getCategories().then(setCategories); }, []);
+  useEffect(() => { getCategories().then(setCategories); }, []);
 
-  useEffect(() =&gt; {
+  useEffect(() => {
     setLoading(true);
-    getProducts({ q, category, price }).then((res) =&gt; { setList(res); setLoading(false); });
+    getProducts({ q, category, price }).then((res) => { setList(res); setLoading(false); });
     const nextParams = new URLSearchParams();
     if (q) nextParams.set("q", q);
     if (category &amp;&amp; category !== "All") nextParams.set("category", category);
     navigate({ pathname: "/shop", search: nextParams.toString() }, { replace: true });
   }, [q, category, price, navigate]);
 
-  const onAdd = (p) =&gt; { add(p, 1); toast({ title: "Added to cart", description: `${p.name} added.` }); };
+  const onAdd = (p) => { add(p, 1); toast({ title: "Added to cart", description: `${p.name} added.` }); };
 
   return (
-    &lt;main className="mx-auto max-w-6xl px-4 py-10"&gt;
-      &lt;h1 className="text-3xl font-semibold"&gt;Shop&lt;/h1&gt;
-      &lt;div className="mt-6"&gt;
-        &lt;ShopFilters category={category} setCategory={setCategory} price={price} setPrice={setPrice} q={q} setQ={setQ} categories={categories} /&gt;
-      &lt;/div&gt;
-      &lt;div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"&gt;
+    &lt;main className="mx-auto max-w-6xl px-4 py-10">
+      &lt;h1 className="text-3xl font-semibold">Shop&lt;/h1>
+      &lt;div className="mt-6">
+        &lt;ShopFilters category={category} setCategory={setCategory} price={price} setPrice={setPrice} q={q} setQ={setQ} categories={categories} />
+      &lt;/div>
+      &lt;div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {loading ? (
-          Array.from({ length: 6 }).map((_, i) =&gt; (
-            &lt;Card key={i} className="h-80 animate-pulse bg-slate-50"/&gt;
+          Array.from({ length: 6 }).map((_, i) => (
+            &lt;Card key={i} className="h-80 animate-pulse bg-slate-50"/>
           ))
         ) : (
-          list.map((p) =&gt; &lt;ProductCard key={p.id} p={p} onAdd={onAdd} /&gt;)
+          list.map((p) => &lt;ProductCard key={p.id} p={p} onAdd={onAdd} />)
         )}
-      &lt;/div&gt;
-      { !loading &amp;&amp; list.length === 0 &amp;&amp; (&lt;p className="mt-8 text-slate-500"&gt;No products found.&lt;/p&gt;) }
-    &lt;/main&gt;
+      &lt;/div>
+      { !loading &amp;&amp; list.length === 0 &amp;&amp; (&lt;p className="mt-8 text-slate-500">No products found.&lt;/p>) }
+    &lt;/main>
   );
 }
 
@@ -239,43 +239,43 @@ function ProductPage() {
   const { add } = useCart();
   const { toast } = useToast();
 
-  useEffect(() =&gt; { getProductById(id).then(setP); }, [id]);
+  useEffect(() => { getProductById(id).then(setP); }, [id]);
 
-  if (!p) return &lt;main className="mx-auto max-w-6xl px-4 py-12"&gt;Loading...&lt;/main&gt;;
+  if (!p) return &lt;main className="mx-auto max-w-6xl px-4 py-12">Loading...&lt;/main>;
 
-  const onAdd = () =&gt; { add(p, 1); toast({ title: "Added to cart", description: `${p.name} added.` }); };
+  const onAdd = () => { add(p, 1); toast({ title: "Added to cart", description: `${p.name} added.` }); };
 
   return (
-    &lt;main className="mx-auto max-w-6xl px-4 py-10 grid md:grid-cols-2 gap-10"&gt;
-      &lt;div&gt;
-        &lt;div className="aspect-square overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200"&gt;
-          &lt;img src={p.images?.[img]} alt={p.name} className="h-full w-full object-cover" /&gt;
-        &lt;/div&gt;
-        &lt;div className="mt-3 flex gap-3"&gt;
-          {p.images?.map((src, i) =&gt; (
-            &lt;button key={i} onClick={() =&gt; setImg(i)} className={`h-16 w-16 overflow-hidden rounded border ${i === img ? "border-teal-600" : "border-slate-200"}`}&gt;
-              &lt;img src={src} alt={`${p.name} ${i+1}`} className="h-full w-full object-cover" /&gt;
-            &lt;/button&gt;
+    &lt;main className="mx-auto max-w-6xl px-4 py-10 grid md:grid-cols-2 gap-10">
+      &lt;div>
+        &lt;div className="aspect-square overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200">
+          &lt;img src={p.images?.[img]} alt={p.name} className="h-full w-full object-cover" />
+        &lt;/div>
+        &lt;div className="mt-3 flex gap-3">
+          {p.images?.map((src, i) => (
+            &lt;button key={i} onClick={() => setImg(i)} className={`h-16 w-16 overflow-hidden rounded border ${i === img ? "border-teal-600" : "border-slate-200"}`}>
+              &lt;img src={src} alt={`${p.name} ${i+1}`} className="h-full w-full object-cover" />
+            &lt;/button>
           ))}
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;h1 className="text-3xl font-semibold"&gt;{p.name}&lt;/h1&gt;
-        &lt;div className="mt-2"&gt;&lt;Stars value={p.rating} /&gt;&lt;/div&gt;
-        &lt;div className="mt-4 text-2xl font-semibold text-teal-700"&gt;{money(p.price)}&lt;/div&gt;
-        &lt;p className="mt-4 text-slate-600"&gt;{p.description}&lt;/p&gt;
-        &lt;div className="mt-2 text-sm text-slate-500"&gt;In stock: {p.inventory}&lt;/div&gt;
-        &lt;div className="mt-4 flex gap-2"&gt;
-          {p.tags?.map((t) =&gt; (&lt;Badge key={t} variant="secondary" className="bg-slate-100"&gt;{t}&lt;/Badge&gt;))}
-        &lt;/div&gt;
-        &lt;div className="mt-6 flex gap-3"&gt;
-          &lt;Button onClick={onAdd} className="bg-teal-600 hover:bg-teal-700"&gt;Add to cart&lt;/Button&gt;
-          &lt;Button variant="outline" className="border-slate-300" asChild&gt;
-            &lt;Link to="/shop"&gt;Back to shop&lt;/Link&gt;
-          &lt;/Button&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/main&gt;
+        &lt;/div>
+      &lt;/div>
+      &lt;div>
+        &lt;h1 className="text-3xl font-semibold">{p.name}&lt;/h1>
+        &lt;div className="mt-2">&lt;Stars value={p.rating} />&lt;/div>
+        &lt;div className="mt-4 text-2xl font-semibold text-teal-700">{money(p.price)}&lt;/div>
+        &lt;p className="mt-4 text-slate-600">{p.description}&lt;/p>
+        &lt;div className="mt-2 text-sm text-slate-500">In stock: {p.inventory}&lt;/div>
+        &lt;div className="mt-4 flex gap-2">
+          {p.tags?.map((t) => (&lt;Badge key={t} variant="secondary" className="bg-slate-100">{t}&lt;/Badge>))}
+        &lt;/div>
+        &lt;div className="mt-6 flex gap-3">
+          &lt;Button onClick={onAdd} className="bg-teal-600 hover:bg-teal-700">Add to cart&lt;/Button>
+          &lt;Button variant="outline" className="border-slate-300" asChild>
+            &lt;Link to="/shop">Back to shop&lt;/Link>
+          &lt;/Button>
+        &lt;/div>
+      &lt;/div>
+    &lt;/main>
   );
 }
 
@@ -286,46 +286,46 @@ function CartPage() {
   const { toast } = useToast();
 
   return (
-    &lt;main className="mx-auto max-w-6xl px-4 py-10"&gt;
-      &lt;h1 className="text-3xl font-semibold"&gt;Your cart&lt;/h1&gt;
+    &lt;main className="mx-auto max-w-6xl px-4 py-10">
+      &lt;h1 className="text-3xl font-semibold">Your cart&lt;/h1>
       {items.length === 0 ? (
-        &lt;p className="mt-6 text-slate-600"&gt;Your cart is empty.&lt;/p&gt;
+        &lt;p className="mt-6 text-slate-600">Your cart is empty.&lt;/p>
       ) : (
-        &lt;div className="mt-6 grid gap-8 md:grid-cols-[1fr_360px]"&gt;
-          &lt;div className="space-y-4"&gt;
-            {items.map((i) =&gt; (
-              &lt;Card key={i.id}&gt;
-                &lt;CardContent className="p-4 flex gap-4"&gt;
-                  &lt;img src={i.image} alt={i.name} className="h-20 w-20 rounded object-cover" /&gt;
-                  &lt;div className="flex-1"&gt;
-                    &lt;div className="font-medium"&gt;{i.name}&lt;/div&gt;
-                    &lt;div className="text-sm text-slate-500"&gt;{money(i.price)}&lt;/div&gt;
-                    &lt;div className="mt-2 flex items-center gap-2"&gt;
-                      &lt;label className="text-sm text-slate-600"&gt;Qty&lt;/label&gt;
-                      &lt;Input type="number" min={1} max={99} value={i.qty} onChange={(e) =&gt; updateQty(i.id, Number(e.target.value))} className="w-20" /&gt;
-                      &lt;Button variant="outline" className="border-slate-300" onClick={() =&gt; remove(i.id)}&gt;Remove&lt;/Button&gt;
-                    &lt;/div&gt;
-                  &lt;/div&gt;
-                &lt;/CardContent&gt;
-              &lt;/Card&gt;
+        &lt;div className="mt-6 grid gap-8 md:grid-cols-[1fr_360px]">
+          &lt;div className="space-y-4">
+            {items.map((i) => (
+              &lt;Card key={i.id}>
+                &lt;CardContent className="p-4 flex gap-4">
+                  &lt;img src={i.image} alt={i.name} className="h-20 w-20 rounded object-cover" />
+                  &lt;div className="flex-1">
+                    &lt;div className="font-medium">{i.name}&lt;/div>
+                    &lt;div className="text-sm text-slate-500">{money(i.price)}&lt;/div>
+                    &lt;div className="mt-2 flex items-center gap-2">
+                      &lt;label className="text-sm text-slate-600">Qty&lt;/label>
+                      &lt;Input type="number" min={1} max={99} value={i.qty} onChange={(e) => updateQty(i.id, Number(e.target.value))} className="w-20" />
+                      &lt;Button variant="outline" className="border-slate-300" onClick={() => remove(i.id)}>Remove&lt;/Button>
+                    &lt;/div>
+                  &lt;/div>
+                &lt;/CardContent>
+              &lt;/Card>
             ))}
-          &lt;/div&gt;
+          &lt;/div>
 
-          &lt;div&gt;
-            &lt;Card&gt;
-              &lt;CardContent className="p-4 space-y-2"&gt;
-                &lt;div className="flex justify-between"&gt;&lt;span&gt;Subtotal&lt;/span&gt;&lt;span className="font-semibold"&gt;{money(totals.subtotal)}&lt;/span&gt;&lt;/div&gt;
-                &lt;div className="flex justify-between text-slate-500"&gt;&lt;span&gt;Shipping&lt;/span&gt;&lt;span&gt;Calculated at checkout&lt;/span&gt;&lt;/div&gt;
-              &lt;/CardContent&gt;
-              &lt;CardFooter className="p-4"&gt;
-                &lt;Button className="w-full bg-teal-600 hover:bg-teal-700" onClick={() =&gt; toast({ title: "Demo only", description: "Checkout is not enabled in the demo." })}&gt;Proceed to checkout&lt;/Button&gt;
-              &lt;/CardFooter&gt;
-            &lt;/Card&gt;
-            &lt;Button variant="ghost" className="mt-3 w-full" onClick={clear}&gt;Clear cart&lt;/Button&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
+          &lt;div>
+            &lt;Card>
+              &lt;CardContent className="p-4 space-y-2">
+                &lt;div className="flex justify-between">&lt;span>Subtotal&lt;/span>&lt;span className="font-semibold">{money(totals.subtotal)}&lt;/span>&lt;/div>
+                &lt;div className="flex justify-between text-slate-500">&lt;span>Shipping&lt;/span>&lt;span>Calculated at checkout&lt;/span>&lt;/div>
+              &lt;/CardContent>
+              &lt;CardFooter className="p-4">
+                &lt;Button className="w-full bg-teal-600 hover:bg-teal-700" onClick={() => toast({ title: "Demo only", description: "Checkout is not enabled in the demo." })}>Proceed to checkout&lt;/Button>
+              &lt;/CardFooter>
+            &lt;/Card>
+            &lt;Button variant="ghost" className="mt-3 w-full" onClick={clear}>Clear cart&lt;/Button>
+          &lt;/div>
+        &lt;/div>
       )}
-    &lt;/main&gt;
+    &lt;/main>
   );
 }
 
@@ -333,14 +333,14 @@ function AboutPage() {
   usePageTitle("About");
   useFonts();
   return (
-    &lt;main className="mx-auto max-w-6xl px-4 py-10"&gt;
-      &lt;h1 className="text-3xl font-semibold"&gt;About us&lt;/h1&gt;
-      &lt;p className="mt-4 text-slate-600 max-w-prose"&gt;
+    &lt;main className="mx-auto max-w-6xl px-4 py-10">
+      &lt;h1 className="text-3xl font-semibold">About us&lt;/h1>
+      &lt;p className="mt-4 text-slate-600 max-w-prose">
         Tech Sleek is a demonstration storefront built to showcase premium UI/UX, scalable architecture, and clean
         component-driven development. Designed mobile-first, it features a modern product grid, detail pages, and a demo
         cart — ready to be expanded with real APIs, auth, and payments.
-      &lt;/p&gt;
-    &lt;/main&gt;
+      &lt;/p>
+    &lt;/main>
   );
 }
 
@@ -352,63 +352,63 @@ function ContactPage() {
   const [msg, setMsg] = useState("");
   const { toast } = useToast();
 
-  const submit = (e) =&gt; {
+  const submit = (e) => {
     e.preventDefault();
     setName(""); setEmail(""); setMsg("");
     toast({ title: "Message sent (demo)", description: "Thank you! We'll get back to you soon." });
   };
 
   return (
-    &lt;main className="mx-auto max-w-6xl px-4 py-10"&gt;
-      &lt;h1 className="text-3xl font-semibold"&gt;Contact us&lt;/h1&gt;
-      &lt;form onSubmit={submit} className="mt-6 grid gap-4 max-w-xl"&gt;
-        &lt;div&gt;
-          &lt;label className="text-sm text-slate-600"&gt;Name&lt;/label&gt;
-          &lt;Input value={name} onChange={(e) =&gt; setName(e.target.value)} placeholder="Your name" required /&gt;
-        &lt;/div&gt;
-        &lt;div&gt;
-          &lt;label className="text-sm text-slate-600"&gt;Email&lt;/label&gt;
-          &lt;Input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="you@example.com" required /&gt;
-        &lt;/div&gt;
-        &lt;div&gt;
-          &lt;label className="text-sm text-slate-600"&gt;Message&lt;/label&gt;
-          &lt;textarea value={msg} onChange={(e) =&gt; setMsg(e.target.value)} placeholder="How can we help?" className="w-full rounded-md border border-slate-300 p-2" rows={5} required /&gt;
-        &lt;/div&gt;
-        &lt;Button type="submit" className="bg-teal-600 hover:bg-teal-700 w-fit"&gt;Send message&lt;/Button&gt;
-      &lt;/form&gt;
-    &lt;/main&gt;
+    &lt;main className="mx-auto max-w-6xl px-4 py-10">
+      &lt;h1 className="text-3xl font-semibold">Contact us&lt;/h1>
+      &lt;form onSubmit={submit} className="mt-6 grid gap-4 max-w-xl">
+        &lt;div>
+          &lt;label className="text-sm text-slate-600">Name&lt;/label>
+          &lt;Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" required />
+        &lt;/div>
+        &lt;div>
+          &lt;label className="text-sm text-slate-600">Email&lt;/label>
+          &lt;Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+        &lt;/div>
+        &lt;div>
+          &lt;label className="text-sm text-slate-600">Message&lt;/label>
+          &lt;textarea value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="How can we help?" className="w-full rounded-md border border-slate-300 p-2" rows={5} required />
+        &lt;/div>
+        &lt;Button type="submit" className="bg-teal-600 hover:bg-teal-700 w-fit">Send message&lt;/Button>
+      &lt;/form>
+    &lt;/main>
   );
 }
 
 function Layout() {
   return (
-    &lt;div className="min-h-screen flex flex-col"&gt;
-      &lt;Header /&gt;
-      &lt;div className="flex-1"&gt;
-        &lt;Routes&gt;
-          &lt;Route path="/" element={&lt;HomePage /&gt;} /&gt;
-          &lt;Route path="/shop" element={&lt;ShopPage /&gt;} /&gt;
-          &lt;Route path="/product/:id" element={&lt;ProductPage /&gt;} /&gt;
-          &lt;Route path="/cart" element={&lt;CartPage /&gt;} /&gt;
-          &lt;Route path="/about" element={&lt;AboutPage /&gt;} /&gt;
-          &lt;Route path="/contact" element={&lt;ContactPage /&gt;} /&gt;
-        &lt;/Routes&gt;
-      &lt;/div&gt;
-      &lt;Footer /&gt;
-      &lt;Toaster /&gt;
-    &lt;/div&gt;
+    &lt;div className="min-h-screen flex flex-col">
+      &lt;Header />
+      &lt;div className="flex-1">
+        &lt;Routes>
+          &lt;Route path="/" element={&lt;HomePage />} />
+          &lt;Route path="/shop" element={&lt;ShopPage />} />
+          &lt;Route path="/product/:id" element={&lt;ProductPage />} />
+          &lt;Route path="/cart" element={&lt;CartPage />} />
+          &lt;Route path="/about" element={&lt;AboutPage />} />
+          &lt;Route path="/contact" element={&lt;ContactPage />} />
+        &lt;/Routes>
+      &lt;/div>
+      &lt;Footer />
+      &lt;Toaster />
+    &lt;/div>
   );
 }
 
 function App() {
   return (
-    &lt;div className="App"&gt;
-      &lt;BrowserRouter&gt;
-        &lt;CartProvider&gt;
-          &lt;Layout /&gt;
-        &lt;/CartProvider&gt;
-      &lt;BrowserRouter/&gt;
-    &lt;/div&gt;
+    &lt;div className="App">
+      &lt;BrowserRouter>
+        &lt;CartProvider>
+          &lt;Layout />
+        &lt;/CartProvider>
+      &lt;BrowserRouter/>
+    &lt;/div>
   );
 }
 
