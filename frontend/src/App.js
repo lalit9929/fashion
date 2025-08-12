@@ -33,7 +33,7 @@ function useFonts() {
     const l2 = document.createElement("link");
     l2.rel = "preconnect"; l2.href = "https://fonts.gstatic.com"; l2.crossOrigin = "";
     const l3 = document.createElement("link");
-    l3.rel = "stylesheet"; l3.href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Sora:wght@400;500;600;700&amp;display=swap";
+    l3.rel = "stylesheet"; l3.href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Sora:wght@400;500;600;700&display=swap";
     document.head.appendChild(l1); document.head.appendChild(l2); document.head.appendChild(l3);
     document.documentElement.style.fontFamily = "Sora, ui-sans-serif, system-ui";
   }, []);
@@ -45,7 +45,7 @@ function Stars({ value }) {
   return (
     <div className="flex items-center gap-1" aria-label={`Rating ${value} out of 5`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={16} className={`${i < full ? "fill-amber-400 text-amber-400" : half &amp;&amp; i === full ? "fill-amber-300 text-amber-300" : "text-slate-300"}`} />
+        <Star key={i} size={16} className={`${i < full ? "fill-amber-400 text-amber-400" : half && i === full ? "fill-amber-300 text-amber-300" : "text-slate-300"}`} />
       ))}
       <span className="ml-1 text-xs text-slate-500">{value.toFixed(1)}</span>
     </div>
@@ -113,7 +113,7 @@ function HomePage() {
             </h1>
             <p className="mt-4 text-slate-600 max-w-prose">
               A premium demo storefront built for speed, scalability, and style. Explore a curated selection across
-              Electronics, Apparel, and Home &amp; Decor.
+              Electronics, Apparel, and Home & Decor.
             </p>
             <div className="mt-6 flex gap-3">
               <Button asChild className="bg-teal-600 hover:bg-teal-700">
@@ -204,7 +204,7 @@ function ShopPage() {
     getProducts({ q, category, price }).then((res) => { setList(res); setLoading(false); });
     const nextParams = new URLSearchParams();
     if (q) nextParams.set("q", q);
-    if (category &amp;&amp; category !== "All") nextParams.set("category", category);
+    if (category && category !== "All") nextParams.set("category", category);
     navigate({ pathname: "/shop", search: nextParams.toString() }, { replace: true });
   }, [q, category, price, navigate]);
 
@@ -225,7 +225,7 @@ function ShopPage() {
           list.map((p) => <ProductCard key={p.id} p={p} onAdd={onAdd} />)
         )}
       </div>
-      { !loading &amp;&amp; list.length === 0 &amp;&amp; (<p className="mt-8 text-slate-500">No products found.</p>) }
+      { !loading && list.length === 0 && (<p className="mt-8 text-slate-500">No products found.</p>) }
     </main>
   );
 }
