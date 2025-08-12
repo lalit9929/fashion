@@ -101,3 +101,71 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+## user_problem_statement: Build a demo e-commerce with modern responsive UI, product listing, product details, cart, contact, About; start with frontend mock then wire FastAPI+Mongo backend.
+
+## backend:
+  - task: "Hello world endpoint works"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Initial hello world existed and still available at /api/."
+  - task: "Catalog endpoints: categories, products, product detail"
+    implemented: true
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: false
+        agent: "main"
+        comment: "Implemented GET /api/categories, GET /api/products with query filters, GET /api/products/{id}. Added startup seed + indexes. Need testing."
+  - task: "Contact endpoint"
+    implemented: true
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: false
+        agent: "main"
+        comment: "Implemented POST /api/contact with validation and persistence."
+
+## frontend:
+  - task: "Frontend mock UI (Home, Shop, Product, Cart, About, Contact)"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Built mock-based UI using shadcn components. Verified with screenshots; flows are functional."
+
+## metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+## test_plan:
+  current_focus:
+    - "Backend catalog endpoints"
+    - "Contact endpoint"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+## agent_communication:
+  - agent: "main"
+    message: "Please run backend tests for new endpoints: /api/categories, /api/products (q,category,min_price,max_price,limit,offset), /api/products/{id}, and POST /api/contact. Validate seed executed, index setup, and response shapes per contracts.md."
