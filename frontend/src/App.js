@@ -407,7 +407,7 @@ function App() {
         <CartProvider>
           <Layout />
         </CartProvider>
-      <BrowserRouter/>
+      </BrowserRouter>
     </div>
   );
 }
