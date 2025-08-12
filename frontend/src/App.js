@@ -13,7 +13,8 @@ import { Slider } from "./components/ui/slider";
 import { Badge } from "./components/ui/badge";
 import { useToast } from "./hooks/use-toast";
 import { Toaster } from "./components/ui/toaster";
-import { getCategories, getFeaturedProducts, getProductById, getProducts, HERO_IMAGE, money } from "./mock";
+import { getCategories, getFeaturedProducts, getProductById, getProducts, postContact } from "./api";
+import { HERO_IMAGE, money } from "./utils/format";
 import { ShoppingBag, Star } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -87,13 +88,13 @@ function HomePage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    getFeaturedProducts().then(setFeatured);
+    getFeaturedProducts().then(setFeatured).catch(() => setFeatured([]));
   }, []);
 
   useEffect(() => {
     // Non-blocking hello world check for backend reachability
     const helloWorldApi = async () => {
-      try { const response = await axios.get(`${API}/`); console.log(response.data.message); } catch (e) { console.log("Backend not connected yet - mock mode"); }
+      try { const response = await axios.get(`${API}/`); console.log(response.data.message); } catch (e) { console.log("Backend not reachable"); }
     };
     helloWorldApi();
   }, []);
@@ -197,11 +198,11 @@ function ShopPage() {
   const [loading, setLoading] = useState(false);
   const [list, setList] = useState([]);
 
-  useEffect(() => { getCategories().then(setCategories); }, []);
+  useEffect(() => { getCategories().then(setCategories).catch(() => setCategories(["All"])); }, []);
 
   useEffect(() => {
     setLoading(true);
-    getProducts({ q, category, price }).then((res) => { setList(res); setLoading(false); });
+    getProducts({ q, category, price }).then((res) => { setList(res); setLoading(false); }).catch(() => { setList([]); setLoading(false); });
     const nextParams = new URLSearchParams();
     if (q) nextParams.set("q", q);
     if (category && category !== "All") nextParams.set("category", category);
@@ -239,7 +240,7 @@ function ProductPage() {
   const { add } = useCart();
   const { toast } = useToast();
 
-  useEffect(() => { getProductById(id).then(setP); }, [id]);
+  useEffect(() => { getProductById(id).then(setP).catch(() => setP(null)); }, [id]);
 
   if (!p) return <main className="mx-auto max-w-6xl px-4 py-12">Loading...</main>;
 
@@ -352,10 +353,15 @@ function ContactPage() {
   const [msg, setMsg] = useState("");
   const { toast } = useToast();
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    setName(""); setEmail(""); setMsg("");
-    toast({ title: "Message sent (demo)", description: "Thank you! We'll get back to you soon." });
+    try {
+      await postContact({ name, email, message: msg });
+      toast({ title: "Message sent", description: "Thank you! We'll get back to you soon." });
+      setName(""); setEmail(""); setMsg("");
+    } catch (err) {
+      toast({ title: "Failed to send", description: "Please check details and try again.", variant: "destructive" });
+    }
   };
 
   return (
