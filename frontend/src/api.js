@@ -1,9 +1,7 @@
 import axios from "axios";
 
 // Frontend MUST use only REACT_APP_BACKEND_URL
-const BASE = (typeof import !== "undefined" && import.meta && import.meta.env && import.meta.env.REACT_APP_BACKEND_URL)
-  ? import.meta.env.REACT_APP_BACKEND_URL
-  : process.env.REACT_APP_BACKEND_URL;
+const BASE = process.env.REACT_APP_BACKEND_URL;
 
 const API = `${BASE}/api`;
 
